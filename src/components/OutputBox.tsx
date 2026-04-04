@@ -17,20 +17,28 @@ export default function OutputBox({ value }: Props) {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-1">
-        <label className="block text-sm font-medium text-gray-700">결과</label>
+      <div className="flex items-center justify-between mb-1.5">
+        <label className="block text-sm font-semibold text-gray-700">결과</label>
         <button
           onClick={handleCopy}
           disabled={!value}
-          className="text-xs text-blue-500 hover:text-blue-700 disabled:text-gray-300 transition-colors"
+          className={`
+            px-3 py-1 rounded-lg text-xs font-semibold transition-all
+            ${copied
+              ? 'bg-green-100 text-green-600'
+              : value
+                ? 'bg-violet-100 text-violet-600 hover:bg-violet-200'
+                : 'bg-gray-100 text-gray-300 cursor-not-allowed'
+            }
+          `}
         >
-          {copied ? '복사됨!' : '복사'}
+          {copied ? '✓ 복사됨' : '복사'}
         </button>
       </div>
       <textarea
         value={value}
         readOnly
-        className="w-full h-36 p-3 border border-gray-200 rounded-lg resize-none bg-gray-50 text-base text-gray-800 cursor-default"
+        className="w-full h-36 p-3 border border-violet-100 rounded-xl resize-none bg-violet-50/50 text-base text-gray-800 cursor-default focus:outline-none"
       />
     </div>
   );
