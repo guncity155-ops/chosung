@@ -39,9 +39,9 @@ export default function App() {
       {/* 헤더 */}
       <header className="bg-white/80 backdrop-blur border-b border-violet-100 sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 h-14 flex items-center">
-          <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-violet-600 to-sky-500 bg-clip-text text-transparent">
+          <a href="/" className="font-bold text-lg tracking-tight bg-gradient-to-r from-violet-600 to-sky-500 bg-clip-text text-transparent no-underline">
             초성 변환기
-          </span>
+          </a>
         </div>
       </header>
 
